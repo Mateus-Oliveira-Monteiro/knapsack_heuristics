@@ -1,6 +1,11 @@
 # Otimização do Problema da Mochila 0-1 (0-1 Knapsack Problem)
 ## Meta-Heurísticas Locais e Populacionais
 
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Testes](https://img.shields.io/badge/testes-unittest-2e9e6b)
+![Meta-heurísticas](https://img.shields.io/badge/ILS%20%C2%B7%20Tabu%20%C2%B7%20AG-otimiza%C3%A7%C3%A3o-d9822b)
+
+
 Projeto acadêmico e experimental desenvolvido para resolver o **Problema da Mochila 0-1** utilizando meta-heurísticas de busca local (**Iterated Local Search - ILS** e **Busca Tabu**) e meta-heurísticas populacionais (**Algoritmo Genético - AG**), avaliando o desempenho em 9 bases canônicas de teste.
 
 ---
@@ -155,5 +160,32 @@ Ao término da execução, os seguintes arquivos são criados na pasta `results/
 - **`resultados_detalhados.csv`**: Registro individual de cada uma das 30 repetições para cada instância e algoritmo (lucro, peso, tempo, seed).
 - **`resultados_mochila.html`**: Dashboard interativo e independente com gráficos SVG de convergência por instância e tabelas com destaques visuais.
 - **`curvas_convergencia.json`**: Histórico detalhado de fitness geração a geração / iteração a iteração.
+
+### Resultados em gráficos
+
+Gráficos gerados a partir de `results/resultados_mochila.csv` e `results/curvas_convergencia.json` (30 execuções por instância e algoritmo):
+
+![GAP médio e tempo por instância](docs/gap_e_tempo.png)
+
+- **ILS** e o **Algoritmo Genético** chegam ao ótimo conhecido em praticamente todas as instâncias. Só a `p08` fica com GAP médio de 0,16% (ILS) e 0,31% (AG).
+- A **Busca Tabu** é a mais rápida (milissegundos), mas fica presa perto da solução gulosa inicial, com GAP de até 14,8% na `p06`.
+
+![Convergência média na instância com 100 itens](docs/convergencia_knapPI.png)
+
+Na maior instância (n = 100), o AG converge mais rápido nas primeiras gerações. O ILS melhora de forma gradual por perturbação e busca local, e os dois atingem o ótimo (9147) no fim da busca.
+
+### Pipeline do experimento
+
+```mermaid
+flowchart LR
+    D[(data/<br/>9 instâncias)] --> I[instance.py<br/>leitura e ótimo conhecido]
+    I --> B[benchmark.py<br/>30 seeds × 3 algoritmos]
+    B --> ILS[ILS] & TS[Busca Tabu] & AG[Alg. Genético]
+    ILS & TS & AG --> E[exporter.py]
+    E --> C1[resultados_mochila.csv]
+    E --> C2[resultados_detalhados.csv]
+    E --> H[resultados_mochila.html]
+    E --> J[curvas_convergencia.json]
+```
 
 Consulte o arquivo [`relatorio_comparativo.md`](./relatorio_comparativo.md) para o relatório acadêmico completo com a análise comparativa de qualidade, tempo de execução e convergência.
