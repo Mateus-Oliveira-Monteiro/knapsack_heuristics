@@ -1,186 +1,186 @@
-# Otimização do Problema da Mochila 0-1 (0-1 Knapsack Problem)
-## Meta-Heurísticas Locais e Populacionais
+# 0-1 Knapsack Problem Optimization
+## Local and Population-Based Metaheuristics
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
-![Testes](https://img.shields.io/badge/testes-unittest-2e9e6b)
-![Meta-heurísticas](https://img.shields.io/badge/ILS%20%C2%B7%20Tabu%20%C2%B7%20AG-otimiza%C3%A7%C3%A3o-d9822b)
+![Tests](https://img.shields.io/badge/tests-unittest-2e9e6b)
+![Metaheuristics](https://img.shields.io/badge/ILS%20%C2%B7%20Tabu%20%C2%B7%20GA-optimization-d9822b)
 
 
-Projeto acadêmico e experimental desenvolvido para resolver o **Problema da Mochila 0-1** utilizando meta-heurísticas de busca local (**Iterated Local Search - ILS** e **Busca Tabu**) e meta-heurísticas populacionais (**Algoritmo Genético - AG**), avaliando o desempenho em 9 bases canônicas de teste.
+An academic, experimental project that solves the **0-1 Knapsack Problem** with local search metaheuristics (**Iterated Local Search — ILS** and **Tabu Search**) and a population-based metaheuristic (**Genetic Algorithm — GA**), evaluating performance on 9 canonical test instances.
 
 ---
 
-## 1. Descrição do Problema
+## 1. Problem description
 
-O **Problema da Mochila 0-1 (0-1 Knapsack Problem)** é um problema clássico de otimização combinatória NP-difícil. Dado um conjunto de $n$ itens, onde cada item $i$ possui um lucro/valor $p_i > 0$ e um peso $w_i > 0$, e uma mochila com capacidade máxima $C > 0$, o objetivo é selecionar um subconjunto de itens que maximize o lucro total sem exceder a capacidade $C$.
+The **0-1 Knapsack Problem** is a classic NP-hard combinatorial optimization problem. Given a set of $n$ items, where each item $i$ has a profit/value $p_i > 0$ and a weight $w_i > 0$, and a knapsack with maximum capacity $C > 0$, the goal is to select a subset of items that maximizes total profit without exceeding the capacity $C$.
 
-### Formulação Matemática
+### Mathematical formulation
 
 $$\max \sum_{i=1}^n p_i x_i$$
 
-$$\text{sujeito a:} \quad \sum_{i=1}^n w_i x_i \le C$$
+$$\text{subject to:} \quad \sum_{i=1}^n w_i x_i \le C$$
 
 $$x_i \in \{0, 1\}, \quad \forall i \in \{1, \dots, n\}$$
 
-onde $x_i = 1$ indica que o item $i$ foi incluído na mochila, e $x_i = 0$ caso contrário.
+where $x_i = 1$ means item $i$ is in the knapsack, and $x_i = 0$ otherwise.
 
 ---
 
-## 2. Bases de Dados Avaliadas (9 Instâncias)
+## 2. Datasets evaluated (9 instances)
 
-O benchmark inclui 9 instâncias de teste originadas de duas fontes clássicas da literatura:
+The benchmark includes 9 test instances from two classic sources in the literature:
 
-| Instância | Fonte | Nº de Itens ($n$) | Capacidade ($C$) | Lucro Ótimo Conhecido ($f^*$) |
+| Instance | Source | Items ($n$) | Capacity ($C$) | Known optimal profit ($f^*$) |
 | :--- | :--- | :---: | :---: | :---: |
 | **P01** | Burkardt | 10 | 165 | 309 |
 | **P02** | Burkardt | 5 | 26 | 51 |
 | **P03** | Burkardt | 6 | 190 | 150 |
 | **P04** | Burkardt | 7 | 50 | 107 |
 | **P05** | Burkardt | 8 | 104 | 900 |
-| **P06** | Burkardt | 7 | 170 | 1.735 |
-| **P07** | Burkardt | 15 | 750 | 1.458 |
-| **P08** | Burkardt / Kreher & Stinson | 24 | 6.404.180 | 13.549.094 |
-| **knapPI_1_100_1000_1** | Pisinger | 100 | 995 | 9.147 |
+| **P06** | Burkardt | 7 | 170 | 1,735 |
+| **P07** | Burkardt | 15 | 750 | 1,458 |
+| **P08** | Burkardt / Kreher & Stinson | 24 | 6,404,180 | 13,549,094 |
+| **knapPI_1_100_1000_1** | Pisinger | 100 | 995 | 9,147 |
 
-*Fontes:*
-- **P01 a P08**: [John Burkardt Knapsack 01 Datasets](https://people.sc.fsu.edu/~jburkardt/datasets/knapsack_01/knapsack_01.html)
+*Sources:*
+- **P01 to P08**: [John Burkardt Knapsack 01 Datasets](https://people.sc.fsu.edu/~jburkardt/datasets/knapsack_01/knapsack_01.html)
 - **knapPI_1_100_1000_1**: [David Pisinger Knapsack Benchmark / GitHub](https://github.com/dnlfm/knapsack-01-instances/blob/main/pisinger_instances_01_KP/large_scale/knapPI_1_100_1000_1)
 
 ---
 
-## 3. Estrutura do Código e Arquitetura
+## 3. Code structure and architecture
 
-O projeto foi estruturado de forma modular e em Python puro (sem dependências externas obrigatórias):
+The project is modular and written in pure Python (no mandatory external dependencies):
 
 ```
 knapsack_heuristics/
-├── run.py                             # Script CLI principal de execução
-├── README.md                          # Guia de instalação, uso e documentação técnica
-├── relatorio_comparativo.md           # Relatório comparativo formal com análise detalhada
-├── data/                              # Instâncias nos formatos JSON e TXT original
+├── run.py                             # Main CLI script
+├── README.md                          # Installation, usage and technical documentation
+├── relatorio_comparativo.md           # Formal comparative report with detailed analysis
+├── data/                              # Instances in JSON and original TXT formats
 │   ├── p01.json ... p08.json
-│   └── knapPI_1_100_1000_1.json (e .txt)
+│   └── knapPI_1_100_1000_1.json (and .txt)
 ├── src/
 │   ├── __init__.py
-│   ├── instance.py                    # Modelo de dados e leitor de instâncias
-│   ├── benchmark.py                   # Motor de experimentos estatísticos (30 repetições)
-│   ├── exporter.py                    # Gerador de CSV, JSON e Relatório HTML Interativo
+│   ├── instance.py                    # Data model and instance reader
+│   ├── benchmark.py                   # Statistical experiment engine (30 repetitions)
+│   ├── exporter.py                    # CSV, JSON and interactive HTML report generator
 │   └── heuristics/
 │       ├── __init__.py
-│       ├── base.py                    # Classes abstratas e container de resultados
-│       ├── operators.py               # Operadores de reparo guloso, densidade e vizinhança
-│       ├── ils.py                     # Implementação do Iterated Local Search (ILS)
-│       ├── genetic_algorithm.py       # Implementação do Algoritmo Genético (AG)
-│       ├── tabu_search.py             # Implementação da Busca Tabu (TS)
-│       └── exact.py                   # Solucionadores exatos (Programação Dinâmica / BnB)
+│       ├── base.py                    # Abstract classes and result container
+│       ├── operators.py               # Greedy repair, density and neighborhood operators
+│       ├── ils.py                     # Iterated Local Search (ILS) implementation
+│       ├── genetic_algorithm.py       # Genetic Algorithm (GA) implementation
+│       ├── tabu_search.py             # Tabu Search (TS) implementation
+│       └── exact.py                   # Exact solvers (Dynamic Programming / BnB)
 ├── tests/
-│   └── test_knapsack.py               # Testes unitários automatizados
+│   └── test_knapsack.py               # Automated unit tests
 └── results/
-    ├── resultados_mochila.csv          # Planilha com o resumo estatístico para Excel
-    ├── resultados_detalhados.csv       # Planilha com todas as 30 execuções individuais
-    ├── resultados_mochila.html         # Painel HTML com curvas de convergência em SVG
-    ├── resultados_completos.json       # Dados consolidados em JSON
-    └── curvas_convergencia.json        # Curvas de convergência passo a passo
+    ├── resultados_mochila.csv          # Statistical summary spreadsheet for Excel
+    ├── resultados_detalhados.csv       # Spreadsheet with all 30 individual runs
+    ├── resultados_mochila.html         # HTML dashboard with SVG convergence curves
+    ├── resultados_completos.json       # Consolidated data in JSON
+    └── curvas_convergencia.json        # Step-by-step convergence curves
 ```
 
 ---
 
-## 4. Funcionamento dos Algoritmos
+## 4. How the algorithms work
 
-### A. Iterated Local Search (ILS) - Meta-Heurística Local
-O **ILS** combina a eficiência da busca local com mecanismos estocásticos de perturbação para escapar de ótimos locais:
-1. **Solução Inicial**: Construção por heurística gulosa de densidade de valor ($p_i / w_i$).
-2. **Busca Local**:
-   - Vizinhança de 1-flip (inversão de bits $0 \leftrightarrow 1$).
-   - Vizinhança de 2-flip swap (troca de 1 item dentro da mochila por 1 item fora) com reparo e preenchimento guloso.
-3. **Perturbação Adaptativa**: Inversão estocástica de $k$ variáveis ($k \ge 2$) e reparo de factibilidade. Se o algoritmo detectar estagnação, o valor de $k$ aumenta adaptativamente.
-4. **Critério de Aceitação**: Aceita soluções perturbadas que resultem em lucro estritamente maior ou igual à solução de referência.
+### A. Iterated Local Search (ILS) — local metaheuristic
+**ILS** combines efficient local search with stochastic perturbation to escape local optima:
+1. **Initial solution**: built by a greedy value-density heuristic ($p_i / w_i$).
+2. **Local search**:
+   - 1-flip neighborhood (flipping bits $0 \leftrightarrow 1$).
+   - 2-flip swap neighborhood (swapping 1 item inside the knapsack for 1 outside) with repair and greedy filling.
+3. **Adaptive perturbation**: stochastic flip of $k$ variables ($k \ge 2$) plus feasibility repair. If the algorithm detects stagnation, $k$ increases adaptively.
+4. **Acceptance criterion**: accepts perturbed solutions whose profit is greater than or equal to the reference solution.
 
-### B. Algoritmo Genético (AG) - Meta-Heurística Populacional
-O **AG** simula a evolução biológica de uma população de soluções:
-1. **Representação Cromossômica**: Vetor binário $x \in \{0, 1\}^n$.
-2. **População Inicial**: População mista com semente gulosa e indivíduos aleatórios reparados.
-3. **Avaliação e Reparo**: Operador de reparo guloso que remove itens de menor densidade se a capacidade for violada e adiciona itens de maior densidade se houver folga.
-4. **Seleção**: Seleção por Torneio ($k=3$).
-5. **Recombinação (Crossover)**: Crossover de 2 pontos (*Two-Point Crossover*) com probabilidade $p_c = 0.9$.
-6. **Mutação**: Mutação bit-flip com probabilidade $p_m = 1/n$ por gene.
-7. **Elitismo**: Preservação dos 2 melhores indivíduos para a próxima geração.
+### B. Genetic Algorithm (GA) — population-based metaheuristic
+The **GA** simulates the biological evolution of a population of solutions:
+1. **Chromosome representation**: binary vector $x \in \{0, 1\}^n$.
+2. **Initial population**: mixed population with a greedy seed and repaired random individuals.
+3. **Evaluation and repair**: a greedy repair operator removes the lowest-density items if capacity is violated and adds the highest-density items if there is slack.
+4. **Selection**: tournament selection ($k=3$).
+5. **Crossover**: two-point crossover with probability $p_c = 0.9$.
+6. **Mutation**: bit-flip mutation with probability $p_m = 1/n$ per gene.
+7. **Elitism**: the 2 best individuals are kept for the next generation.
 
-### C. Busca Tabu (TS) - Meta-Heurística Local Complementar
-1. **Movimentos**: Inversão de 1 bit (1-flip).
-2. **Lista Tabu**: Impede a reversão da decisão por um período de permanência (*tenure*).
-3. **Critério de Aspiração**: Permite movimentos tabu se eles superarem o melhor lucro global já conhecido.
+### C. Tabu Search (TS) — complementary local metaheuristic
+1. **Moves**: 1-bit flip (1-flip).
+2. **Tabu list**: prevents reversing a decision for a period (*tenure*).
+3. **Aspiration criterion**: allows tabu moves if they beat the best global profit found so far.
 
 ---
 
-## 5. Como Rodar o Código
+## 5. How to run the code
 
-### Pré-requisitos
-- Python 3.8 ou superior (utiliza apenas a biblioteca padrão `math`, `time`, `random`, `json`, `csv`, `dataclasses`, `argparse`).
+### Prerequisites
+- Python 3.8 or later (uses only the standard library: `math`, `time`, `random`, `json`, `csv`, `dataclasses`, `argparse`).
 
-### 1. Executar Benchmark Completo (30 repetições nas 9 instâncias)
-Para rodar todos os experimentos estatísticos e gerar as planilhas e relatórios:
+### 1. Full benchmark (30 repetitions on the 9 instances)
+To run all statistical experiments and generate the spreadsheets and reports:
 ```bash
 python3 run.py --all --runs 30
 ```
 
-### 2. Executar uma Instância Específica
-Para testar uma instância individual com todas as heurísticas:
+### 2. A specific instance
+To test a single instance with all heuristics:
 ```bash
 python3 run.py --instance p01
 python3 run.py --instance p08
 python3 run.py --instance knapPI_1_100_1000_1
 ```
 
-Para escolher a heurística desejada (`ils`, `ga`, `tabu` ou `exact`):
+To choose a heuristic (`ils`, `ga`, `tabu` or `exact`):
 ```bash
 python3 run.py --instance knapPI_1_100_1000_1 --heuristic ils
 python3 run.py --instance knapPI_1_100_1000_1 --heuristic ga
 python3 run.py --instance knapPI_1_100_1000_1 --heuristic exact
 ```
 
-### 3. Personalizar Parâmetros pela Linha de Comando
+### 3. Custom parameters from the command line
 ```bash
-# Executar ILS com 200 iterações e AG com população 100 e 150 gerações
+# Run ILS with 200 iterations and GA with population 100 and 150 generations
 python3 run.py --all --runs 30 --ils-iters 200 --ga-pop 100 --ga-gens 150
 ```
 
-### 4. Executar Testes Unitários
-Para validar os operadores, factibilidade e solucionadores exatos:
+### 4. Unit tests
+To validate the operators, feasibility and exact solvers:
 ```bash
 python3 tests/test_knapsack.py
 ```
 
 ---
 
-## 6. Resultados e Planilhas Geradas
+## 6. Results and generated spreadsheets
 
-Ao término da execução, os seguintes arquivos são criados na pasta `results/`:
-- **`resultados_mochila.csv`**: Planilha formatada com delimitador `;` pronta para abrir no Excel, Google Sheets ou LibreOffice Calc contendo: Instância, N, Capacidade, Ótimo, Algoritmo, Nº Execuções, Melhor Lucro, Lucro Médio, Desvio Padrão, GAP%, Tempo Médio (ms), Iterações e Parâmetros.
-- **`resultados_detalhados.csv`**: Registro individual de cada uma das 30 repetições para cada instância e algoritmo (lucro, peso, tempo, seed).
-- **`resultados_mochila.html`**: Dashboard interativo e independente com gráficos SVG de convergência por instância e tabelas com destaques visuais.
-- **`curvas_convergencia.json`**: Histórico detalhado de fitness geração a geração / iteração a iteração.
+When the run finishes, the following files are created in `results/`:
+- **`resultados_mochila.csv`**: spreadsheet with a `;` delimiter, ready for Excel, Google Sheets or LibreOffice Calc, with: instance, N, capacity, optimum, algorithm, number of runs, best profit, mean profit, standard deviation, GAP%, mean time (ms), iterations and parameters.
+- **`resultados_detalhados.csv`**: individual record of each of the 30 repetitions per instance and algorithm (profit, weight, time, seed).
+- **`resultados_mochila.html`**: standalone interactive dashboard with SVG convergence charts per instance and highlighted tables.
+- **`curvas_convergencia.json`**: detailed fitness history, generation by generation / iteration by iteration.
 
-### Resultados em gráficos
+### Results in charts
 
-Gráficos gerados a partir de `results/resultados_mochila.csv` e `results/curvas_convergencia.json` (30 execuções por instância e algoritmo):
+Charts generated from `results/resultados_mochila.csv` and `results/curvas_convergencia.json` (30 runs per instance and algorithm):
 
-![GAP médio e tempo por instância](docs/gap_e_tempo.png)
+![Mean GAP and time per instance](docs/gap_e_tempo.png)
 
-- **ILS** e o **Algoritmo Genético** chegam ao ótimo conhecido em praticamente todas as instâncias. Só a `p08` fica com GAP médio de 0,16% (ILS) e 0,31% (AG).
-- A **Busca Tabu** é a mais rápida (milissegundos), mas fica presa perto da solução gulosa inicial, com GAP de até 14,8% na `p06`.
+- **ILS** and the **Genetic Algorithm** reach the known optimum on practically every instance. Only `p08` stays at a mean GAP of 0.16% (ILS) and 0.31% (GA).
+- **Tabu Search** is the fastest (milliseconds), but it gets stuck near the initial greedy solution, with a GAP of up to 14.8% on `p06`.
 
-![Convergência média na instância com 100 itens](docs/convergencia_knapPI.png)
+![Mean convergence on the 100-item instance](docs/convergencia_knapPI.png)
 
-Na maior instância (n = 100), o AG converge mais rápido nas primeiras gerações. O ILS melhora de forma gradual por perturbação e busca local, e os dois atingem o ótimo (9147) no fim da busca.
+On the largest instance (n = 100), the GA converges faster in the first generations. ILS improves gradually through perturbation and local search, and both reach the optimum (9147) by the end of the search.
 
-### Pipeline do experimento
+### Experiment pipeline
 
 ```mermaid
 flowchart LR
-    D[(data/<br/>9 instâncias)] --> I[instance.py<br/>leitura e ótimo conhecido]
-    I --> B[benchmark.py<br/>30 seeds × 3 algoritmos]
-    B --> ILS[ILS] & TS[Busca Tabu] & AG[Alg. Genético]
+    D[(data/<br/>9 instances)] --> I[instance.py<br/>reading and known optimum]
+    I --> B[benchmark.py<br/>30 seeds × 3 algorithms]
+    B --> ILS[ILS] & TS[Tabu Search] & AG[Genetic Alg.]
     ILS & TS & AG --> E[exporter.py]
     E --> C1[resultados_mochila.csv]
     E --> C2[resultados_detalhados.csv]
@@ -188,4 +188,4 @@ flowchart LR
     E --> J[curvas_convergencia.json]
 ```
 
-Consulte o arquivo [`relatorio_comparativo.md`](./relatorio_comparativo.md) para o relatório acadêmico completo com a análise comparativa de qualidade, tempo de execução e convergência.
+See [`relatorio_comparativo.md`](./relatorio_comparativo.md) for the full academic report (in Portuguese) with the comparative analysis of quality, execution time and convergence.
